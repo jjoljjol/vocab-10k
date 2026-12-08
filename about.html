@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>앱 소개 — Vocab 10K</title>
+<meta name="description" content="Vocab 10K는 단어 7,600개, 숙어 1,329개, 구문 1,071개 총 10,000개를 3초 플래시카드로 외우는 무료 웹앱입니다. 데이터 출처와 만든 방식을 소개합니다." />
+<meta name="google-adsense-account" content="ca-pub-9123074917105769" />
+<meta name="theme-color" content="#0f172a" />
+<link rel="canonical" href="https://jjoljjol.github.io/vocab-10k/about.html" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="styles.css" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9123074917105769" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">Vocab<span>10K</span></a>
+  <a class="pill" href="index.html">앱으로 돌아가기</a>
+</header>
+<main class="doc">
+  <article class="panel">
+    <a class="back" href="index.html">← 학습 화면</a>
+    <h1>Vocab 10K 소개</h1>
+    <p class="lead">단어·숙어·구문 10,000개를 3초 안에 꺼내는 훈련.</p>
+    <p>Vocab 10K는 회원가입도, 서버도 없는 영어 어휘 학습 웹앱입니다. 카드가 뜨면 3초 안에 뜻을 떠올리고, 판정을 누르면 앱이 카드마다 복습 간격을 다시 계산합니다. 학습 기록은 사용자의 브라우저(localStorage)에만 저장되고 어디에도 전송되지 않습니다.</p>
+
+    <h2>데이터 구성</h2>
+    <table>
+      <thead><tr><th>구분</th><th>개수</th><th>덱</th></tr></thead>
+      <tbody>
+        <tr><td>단어</td><td>7,600</td><td>초등 기초 · 중학 필수 · 수능 기본 · 수능 심화 · 토익·비즈니스 · 토플·학술 · GRE·고급 · 시사·일반</td></tr>
+        <tr><td>숙어·구동사</td><td>1,329</td><td>숙어·구동사 1 · 2</td></tr>
+        <tr><td>구문·패턴</td><td>1,071</td><td>구문·패턴 1 · 2</td></tr>
+        <tr><td><strong>합계</strong></td><td><strong>10,000</strong></td><td>12개 덱</td></tr>
+      </tbody>
+    </table>
+    <p>모든 항목에는 영문, 한국어 뜻, 품사, 영어 예문과 한국어 해석이 함께 들어 있습니다. 초기 로딩을 가볍게 하려고 덱별 JSON 파일로 나누어 두었고, 10,000개 검색과 중복 확인에는 별도의 가벼운 색인 파일을 지연 로딩해 씁니다.</p>
+
+    <h2>만든 방식과 출처</h2>
+    <p>단어 덱은 공개 어휘 자료에서 표제어·뜻·예문을 선별해 구성했습니다. 숙어와 구문 덱은 이 앱을 위해 직접 작성하고 검토했습니다.</p>
+    <ul>
+      <li><strong>단어 데이터</strong>: 공개 영단어 팩 <em>en-ko-core</em>(studiojin-dev/dasi-public, CC BY-SA 4.0)을 바탕으로, 빈도·수준·시험 트랙에 따라 7,600개를 선별했습니다.</li>
+      <li><strong>예문</strong>: Tatoeba (https://tatoeba.org) 영어·한국어 문장 및 연결 데이터, CC BY 2.0 FR. 예문별 원문 링크와 작성자 목록은 <code>data/credits.tsv</code>에 있습니다.</li>
+      <li><strong>뜻·품사 일부</strong>: 한국어 위키낱말사전(kaikki.org 추출), CC BY-SA 4.0.</li>
+      <li><strong>숙어·구문</strong>: 이 앱을 위해 직접 작성(원저작).</li>
+    </ul>
+    <p>위 데이터는 CC BY-SA 4.0 조건에 따라 같은 라이선스로 제공됩니다. 앱 코드는 MIT 라이선스입니다. 자세한 출처 표기는 저장소의 <code>data/CREDITS.md</code>와 <code>data/credits.tsv</code>를 참고하세요.</p>
+
+    <h2>기능</h2>
+    <ul>
+      <li>3초 카운트다운 플래시카드(자동 공개 켜기/끄기)</li>
+      <li>카드별 간격 반복과 오답노트 집중 복습</li>
+      <li>Web Speech API 원어민 발음, 자동 발음 옵션</li>
+      <li>10,000개 전체 검색, 덱별 진도율</li>
+      <li>내 단어장 — 직접 추가하고, 기존 10,000개와의 중복을 즉시 확인</li>
+      <li>홈 화면 설치(PWA)와 오프라인 학습</li>
+    </ul>
+
+    <h2>문의</h2>
+    <p>오류 제보나 제안은 GitHub 저장소 <a href="https://github.com/jjoljjol/vocab-10k">jjoljjol/vocab-10k</a>의 이슈로 남겨 주세요.</p>
+  </article>
+  <p class="doc-foot"><a href="index.html">학습 시작하기</a> · <a href="guide.html">3초 암기 가이드</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a></p>
+</main>
+</body>
+</html>

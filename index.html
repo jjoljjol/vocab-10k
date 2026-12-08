@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Vocab 10K — 단어·숙어·구문 10,000개 3초 플래시 암기</title>
+<meta name="description" content="단어·숙어·구문 10,000개를 3초 플래시카드와 간격 반복으로 외우는 무료 웹앱. 회원가입 없이 내 폰에 학습 기록이 저장되고, 오프라인에서도 공부할 수 있습니다." />
+<meta name="google-adsense-account" content="ca-pub-9123074917105769" />
+<meta name="theme-color" content="#0f172a" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Vocab 10K — 3초 플래시 암기" />
+<meta property="og:description" content="단어·숙어·구문 10,000개를 3초 플래시카드와 간격 반복으로. 회원가입 없이, 오프라인에서도." />
+<meta property="og:url" content="https://jjoljjol.github.io/vocab-10k/" />
+<link rel="canonical" href="https://jjoljjol.github.io/vocab-10k/" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="styles.css" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9123074917105769" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#app">본문으로 바로 가기</a>
+
+<header class="topbar">
+  <a class="brand" href="#/" data-nav="home">Vocab<span>10K</span></a>
+  <div class="top-actions">
+    <span class="pill" id="totalPill">10,000개</span>
+    <button class="icon-btn" id="settingsBtn" type="button" aria-label="학습 설정 열기">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Zm7.4-2.5c.05-.33.08-.66.08-1s-.03-.67-.08-1l2.06-1.6a.5.5 0 0 0 .12-.64l-1.95-3.38a.5.5 0 0 0-.6-.22l-2.43.97a7.5 7.5 0 0 0-1.73-1l-.37-2.58a.5.5 0 0 0-.5-.42h-3.9a.5.5 0 0 0-.5.42l-.37 2.58c-.62.25-1.2.59-1.73 1l-2.43-.97a.5.5 0 0 0-.6.22L2.42 8.86a.5.5 0 0 0 .12.64L4.6 11.1c-.05.33-.08.66-.08 1s.03.67.08 1l-2.06 1.6a.5.5 0 0 0-.12.64l1.95 3.38c.13.22.4.31.6.22l2.43-.97c.53.41 1.11.75 1.73 1l.37 2.58c.04.24.25.42.5.42h3.9c.25 0 .46-.18.5-.42l.37-2.58c.62-.25 1.2-.59 1.73-1l2.43.97c.2.09.47 0 .6-.22l1.95-3.38a.5.5 0 0 0-.12-.64L19.4 13Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ───────────── 홈 ───────────── -->
+  <section class="view is-active" id="view-home" aria-labelledby="homeTitle">
+    <div class="hero">
+      <p class="eyebrow">3초 인출 훈련</p>
+      <h1 id="homeTitle">뜻이 3초 안에 떠오르면<br />진짜 아는 단어입니다.</h1>
+      <p class="hero-sub">단어 · 숙어 · 구문 <strong id="heroTotal">10,000</strong>개를 플래시카드와 간격 반복으로 외웁니다.</p>
+      <div class="hero-stats">
+        <div><b id="statLearned">0</b><span>외운 카드</span></div>
+        <div><b id="statAccuracy">—</b><span>정답률</span></div>
+        <div><b id="statWrong">0</b><span>오답</span></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn primary" id="startDaily" type="button">오늘의 복습</button>
+        <button class="btn ghost" id="startRandom" type="button">새 단어 20개</button>
+      </div>
+      <p class="hero-note" id="dailyNote">아직 학습 기록이 없습니다. 아무 덱이나 골라 시작해 보세요.</p>
+    </div>
+
+    <div class="quick-row">
+      <button class="quick" data-nav="search" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <span><b>10,000개 검색</b><small>영문·뜻으로 찾기</small></span>
+      </button>
+      <button class="quick" data-nav="wrong" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15.5H6.5A1.5 1.5 0 0 0 5 20z"/><path d="M5 18.5V4.5"/><path d="M9 7.5h6"/></svg>
+        <span><b>오답노트</b><small id="quickWrong">0개</small></span>
+      </button>
+      <button class="quick" data-nav="mywords" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14 6 4 4"/></svg>
+        <span><b>내 단어장</b><small id="quickMy">0개</small></span>
+      </button>
+    </div>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>덱 선택</h2>
+        <label class="switch small">
+          <input type="checkbox" id="shuffleDecks" />
+          <span>섞어서</span>
+        </label>
+      </div>
+      <div class="deck-grid" id="deckGrid"></div>
+    </section>
+  </section>
+
+  <!-- ───────────── 학습 ───────────── -->
+  <section class="view view-study" id="view-study" aria-labelledby="studyTitle">
+    <div class="study-head">
+      <button class="icon-btn" id="studyBack" type="button" aria-label="학습 종료">✕</button>
+      <div class="study-title">
+        <b id="studyTitle">덱</b>
+        <small id="studyCount">0 / 0</small>
+      </div>
+      <button class="icon-btn" id="timerToggle" type="button" aria-label="3초 타이머 켜기/끄기" aria-pressed="true">3s</button>
+    </div>
+    <div class="progress"><i id="studyProgress"></i></div>
+
+    <div class="card-stage">
+      <div class="card" id="card" role="button" tabindex="0" aria-label="카드를 눌러 뜻 보기">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-tags"><span class="tag" id="cardDeck">덱</span><span class="tag ghost" id="cardPos">품사</span></div>
+            <p class="card-en" id="cardEn">—</p>
+            <button class="speak" id="speakFront" type="button" aria-label="발음 듣기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4.5-3.5v12L7 14.5H4z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+            <p class="card-hint" id="cardHint">탭하면 뜻이 보입니다</p>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-tags"><span class="tag" id="cardDeckBack">덱</span><span class="tag ghost">뜻</span></div>
+            <p class="card-ko" id="cardKo">—</p>
+            <p class="card-ex" id="cardEx"></p>
+            <p class="card-ex-ko" id="cardExKo"></p>
+            <button class="speak" id="speakBack" type="button" aria-label="예문 발음 듣기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4.5-3.5v12L7 14.5H4z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+          </div>
+        </div>
+        <div class="timer" aria-hidden="true"><i id="timerBar"></i></div>
+      </div>
+    </div>
+
+    <div class="judge">
+      <button class="btn judge-x" id="judgeWrong" type="button"><span>✕</span>헷갈려요<small>10분 뒤 다시</small></button>
+      <button class="btn judge-o" id="judgeOk" type="button"><span>✓</span>알아요<small id="nextInterval">1일 뒤</small></button>
+    </div>
+    <p class="kbd-hint">Space: 뒤집기 · ←/→: 판정</p>
+  </section>
+
+  <!-- ───────────── 세션 요약 ───────────── -->
+  <section class="view" id="view-summary" aria-labelledby="summaryTitle">
+    <div class="panel summary">
+      <p class="eyebrow">세션 완료</p>
+      <h1 id="summaryTitle">오늘의 결과</h1>
+      <div class="score-ring" id="scoreRing"><b id="summaryAcc">0%</b><span>정답률</span></div>
+      <div class="summary-stats">
+        <div><b id="summaryOk">0</b><span>알아요</span></div>
+        <div><b id="summaryWrong">0</b><span>헷갈려요</span></div>
+        <div><b id="summaryTime">0분</b><span>걸린 시간</span></div>
+      </div>
+      <div class="wrong-list" id="summaryWrongList"></div>
+      <div class="hero-actions">
+        <button class="btn primary" id="summaryRetry" type="button">오답 다시 풀기</button>
+        <button class="btn ghost" id="summaryHome" type="button">홈으로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── 오답노트 ───────────── -->
+  <section class="view" id="view-wrong" aria-labelledby="wrongTitle">
+    <div class="panel">
+      <div class="section-head">
+        <h2 id="wrongTitle">오답노트</h2>
+        <button class="btn small primary" id="wrongStart" type="button">오답만 집중 복습</button>
+      </div>
+      <p class="muted" id="wrongNote">틀린 카드는 간격이 짧아져 다시 나옵니다.</p>
+      <div class="list" id="wrongList"></div>
+    </div>
+  </section>
+
+  <!-- ───────────── 검색 ───────────── -->
+  <section class="view" id="view-search" aria-labelledby="searchTitle">
+    <div class="panel">
+      <h2 id="searchTitle">10,000개 검색</h2>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="단어, 숙어, 구문, 한국어 뜻" autocomplete="off" enterkeyhint="search" />
+        <span class="search-state" id="searchState"></span>
+      </div>
+      <div class="list" id="searchList"></div>
+    </div>
+  </section>
+
+  <!-- ───────────── 내 단어장 ───────────── -->
+  <section class="view" id="view-mywords" aria-labelledby="myTitle">
+    <div class="panel">
+      <div class="section-head">
+        <h2 id="myTitle">내 단어장</h2>
+        <button class="btn small primary" id="myStudy" type="button">내 단어 학습</button>
+      </div>
+      <p class="muted">암기하고 싶은 표현을 직접 추가하세요. 기존 10,000개와 겹치면 먼저 알려 드립니다.</p>
+
+      <form class="my-form" id="myForm" novalidate>
+        <div class="field">
+          <label for="myEn">영문</label>
+          <input id="myEn" type="text" placeholder="예: take for granted" autocomplete="off" spellcheck="false" />
+          <div class="dup" id="dupBox" hidden>
+            <p class="dup-msg" id="dupMsg"></p>
+            <div class="dup-preview" id="dupPreview"></div>
+            <div class="dup-actions" id="dupActions" hidden>
+              <button type="button" class="btn tiny ghost" id="dupStudy">기존 항목 바로 복습</button>
+              <button type="button" class="btn tiny ghost" id="dupForce">그대로 내 단어장에도 추가</button>
+            </div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="myKo">한국어 뜻</label>
+            <input id="myKo" type="text" placeholder="예: 당연하게 여기다" autocomplete="off" />
+          </div>
+          <div class="field narrow">
+            <label for="myType">유형</label>
+            <select id="myType">
+              <option value="word">단어</option>
+              <option value="idiom">숙어</option>
+              <option value="pattern">구문</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="myEx">예문 <span class="opt">선택</span></label>
+          <input id="myEx" type="text" placeholder="She takes her health for granted." autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="myExKo">예문 해석 <span class="opt">선택</span></label>
+          <input id="myExKo" type="text" placeholder="그녀는 건강을 당연하게 여긴다." autocomplete="off" />
+        </div>
+        <p class="form-error" id="myError" hidden></p>
+        <button class="btn primary block" id="mySave" type="submit">내 단어장에 추가</button>
+      </form>
+
+      <div class="list" id="myList"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="주요 화면">
+  <button class="tab is-active" data-nav="home" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 8-6.5 8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>홈</button>
+  <button class="tab" data-nav="search" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>검색</button>
+  <button class="tab" data-nav="wrong" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15.5H6.5A1.5 1.5 0 0 0 5 20z"/><path d="M5 18.5V4.5"/><path d="M9 7.5h6"/></svg>오답</button>
+  <button class="tab" data-nav="mywords" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14 6 4 4"/></svg>내 단어</button>
+</nav>
+
+<footer class="site-foot">
+  <nav>
+    <a href="guide.html">3초 암기 가이드</a>
+    <a href="about.html">앱 소개</a>
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="terms.html">이용약관</a>
+  </nav>
+  <p>© 2026 Vocab 10K · 학습 기록은 이 기기에만 저장됩니다.</p>
+</footer>
+
+<!-- 설정 시트 -->
+<div class="sheet" id="settingsSheet" hidden>
+  <div class="sheet-backdrop" data-close-sheet></div>
+  <div class="sheet-body" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="sheet-head">
+      <h2 id="settingsTitle">학습 설정</h2>
+      <button class="icon-btn" type="button" data-close-sheet aria-label="닫기">✕</button>
+    </div>
+    <label class="switch"><input type="checkbox" id="optTimer" /><span>3초 뒤 자동으로 뜻 보기</span></label>
+    <label class="switch"><input type="checkbox" id="optSpeak" /><span>카드가 바뀔 때 자동 발음</span></label>
+    <label class="switch"><input type="checkbox" id="optShuffle" /><span>카드 순서 섞기</span></label>
+    <hr />
+    <button class="btn ghost block" id="resetProgress" type="button">학습 기록 지우기</button>
+    <p class="muted small">내 단어장과 설정은 그대로 두고, 학습 기록만 지웁니다.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jjoljjol.github.io/vocab-10k/sitemap.xml
