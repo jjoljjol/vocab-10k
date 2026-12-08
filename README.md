@@ -42,7 +42,7 @@ sources/idioms/*.tsv  sources/patterns/*.tsv  숙어·구문 원본 (탭 구분:
 scripts/build_data.py                         데이터 빌드
 scripts/validate_data.py                      데이터 검증
 scripts/test_unit.py  tests/unit.html         app-core 단위 테스트 (36개)
-scripts/test_e2e.py                           Playwright E2E 47개 + 스크린샷
+scripts/test_e2e.py                           Playwright E2E 49개 + 스크린샷
 ```
 
 ## 개발
