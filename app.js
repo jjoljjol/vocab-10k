@@ -324,13 +324,18 @@ async function startDaily() {
     for (const key of due) {
       const { deckId } = parseItemKey(key);
       if (!byDeck.has(deckId)) byDeck.set(deckId, []);
-      byDeck.get(deckId).push(Number(parseItemKey(key).index));
+      byDeck.get(deckId).push(key);
     }
     const entries = [];
-    for (const [deckId, indexes] of byDeck) {
+    for (const [deckId, keys] of byDeck) {
       const deck = await loadDeck(deckId);
-      for (const i of indexes) {
-        if (deck.items[i]) entries.push({ key: `${deckId}:${i}`, item: deck.items[i], deckName: deck.name });
+      for (const key of keys) {
+        // 내 단어장 키는 `my:${uuid}` 라서 번호(index)가 없다.
+        // entryAt()이 my: 키를 id로 찾아 주므로 키를 그대로 넘긴다.
+        // (예전에는 Number("uuid")=NaN 으로 걸러져 내 단어장 카드가
+        //  '오늘의 복습'에서 통째로 빠졌다)
+        const item = entryAt(deck, key, Number(parseItemKey(key).index));
+        if (item) entries.push({ key: item._key || key, item, deckName: deck.name });
       }
     }
     if (!entries.length) {

@@ -312,6 +312,40 @@ def main() -> int:
                   page2.inner_text("#studyTitle"))
             ctx2.close()
 
+            print("\n[6.6] 내 단어장(my:) 카드도 오늘의 복습에 들어간다")
+            my_id = "11111111-2222-3333-4444-555555555555"
+            my_words = [{
+                "id": my_id, "en": "serendipity", "ko": "뜻밖의 행운", "type": "word",
+                "ex": "", "ex_ko": "", "added": now_ms,
+            }]
+            ctx3 = browser.new_context(
+                viewport={"width": 390, "height": 844},
+                locale="ko-KR",
+                storage_state={
+                    "cookies": [],
+                    "origins": [{
+                        "origin": url.rstrip("/"),
+                        "localStorage": [
+                            {"name": "v10k:mywords", "value": json.dumps(my_words)},
+                            {"name": "v10k:srs", "value": json.dumps({
+                                f"my:{my_id}": {"lv": 0, "ok": 1, "ng": 0, "due": now_ms - 1000,
+                                                "seen": 1, "last": now_ms},
+                            })},
+                        ],
+                    }],
+                },
+            )
+            page3 = ctx3.new_page()
+            page3.goto(url, wait_until="networkidle")
+            page3.wait_for_selector(".deck")
+            page3.click("#startDaily")
+            page3.wait_for_selector("#view-study.is-active", timeout=10000)
+            my_count = page3.inner_text("#studyCount")
+            check(my_count.startswith("1 / 1"), "내 단어장 카드가 오늘의 복습에 포함", my_count)
+            check("serendipity" in page3.inner_text("#cardEn"), "내 단어장 카드가 실제로 표시",
+                  page3.inner_text("#cardEn"))
+            ctx3.close()
+
             print("\n[7] 설정 · 발음")
             page.click("#settingsBtn")
             page.wait_for_selector("#settingsSheet:not([hidden])")

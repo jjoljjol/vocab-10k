@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 도구 산출물
+test-results/
+playwright-report/
+node_modules/
+
+# OS / 편집기
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
