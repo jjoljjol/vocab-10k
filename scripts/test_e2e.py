@@ -266,6 +266,52 @@ def main() -> int:
             check(len(my) == 1, "내 단어 삭제", str(len(my)))
             page.wait_for_timeout(200)
 
+            print("\n[6.5] 오늘의 복습(due) · 오답 다시 풀기")
+            # 앱이 pagehide 때 상태를 저장하므로, 별도 컨텍스트에 localStorage를 심고 시작한다
+            import time as _time
+
+            now_ms = int(_time.time() * 1000)
+            seeded = {
+                "d01:0": {"lv": 1, "ok": 1, "ng": 0, "due": now_ms - 1000, "seen": 1, "last": now_ms},
+                "d02:0": {"lv": 0, "ok": 0, "ng": 1, "due": now_ms - 1000, "seen": 1, "last": now_ms},
+            }
+            ctx2 = browser.new_context(
+                viewport={"width": 390, "height": 844},
+                locale="ko-KR",
+                storage_state={
+                    "cookies": [],
+                    "origins": [{
+                        "origin": url.rstrip("/"),
+                        "localStorage": [{"name": "v10k:srs", "value": json.dumps(seeded)}],
+                    }],
+                },
+            )
+            page2 = ctx2.new_page()
+            page2.goto(url, wait_until="networkidle")
+            page2.wait_for_selector(".deck")
+            check("복습" in page2.inner_text("#startDaily"), "홈에 복습 대기 수 표시", page2.inner_text("#startDaily"))
+            page2.click("#startDaily")
+            page2.wait_for_selector("#view-study.is-active", timeout=10000)
+            check("오늘의 복습" in page2.inner_text("#studyTitle"), "오늘의 복습 세션 시작",
+                  page2.inner_text("#studyTitle"))
+            count_text = page2.inner_text("#studyCount")
+            check(count_text.startswith("1 / 2"), "기한 지난 카드만 큐에 들어간다", count_text)
+            for _ in range(5):
+                if page2.locator("#view-summary.is-active").count():
+                    break
+                if not page2.locator("#card").evaluate("el => el.classList.contains('is-flipped')"):
+                    page2.click("#card")
+                    page2.wait_for_timeout(200)
+                page2.click("#judgeWrong")
+                page2.wait_for_timeout(200)
+            page2.wait_for_selector("#view-summary.is-active", timeout=10000)
+            check(page2.locator("#summaryRetry").is_enabled(), "오답 다시 풀기 버튼 활성")
+            page2.click("#summaryRetry")
+            page2.wait_for_selector("#view-study.is-active", timeout=10000)
+            check("오답 다시 풀기" in page2.inner_text("#studyTitle"), "오답 재시험 세션",
+                  page2.inner_text("#studyTitle"))
+            ctx2.close()
+
             print("\n[7] 설정 · 발음")
             page.click("#settingsBtn")
             page.wait_for_selector("#settingsSheet:not([hidden])")
