@@ -1,5 +1,5 @@
 /* Vocab 10K service worker — 오프라인에서도 학습 */
-const VERSION = "v10k-v1";
+const VERSION = "v10k-v2";
 const SHELL = [
   "./",
   "index.html",
