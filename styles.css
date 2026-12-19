@@ -353,6 +353,36 @@ main { max-width: 1080px; margin: 0 auto; padding: 4px 20px 40px; }
 .quick svg { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
 
 /* ── 푸터 ───────────────────────────── */
+/* ── 겨울방학 무료 공식 강의·기출 ── */
+.free-res {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 20px 22px; margin-bottom: 18px; box-shadow: var(--shadow);
+}
+.free-res-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.free-res-eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); }
+.free-res-head h2 { font-size: 18px; }
+.free-res-lede { max-width: 86ch; margin: 6px 0 12px; font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }
+.free-res-list {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px;
+  list-style: none; margin: 0; padding: 0;
+}
+.free-res-item a {
+  display: flex; flex-direction: column; gap: 3px; height: 100%; padding: 11px 13px;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  color: var(--ink); text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.free-res-item a:hover, .free-res-item a:focus-visible { border-color: var(--accent); transform: translateY(-1px); }
+.free-res-tag { font-size: 10.5px; font-weight: 700; color: var(--accent); }
+.free-res-item strong { font-size: 13.5px; white-space: nowrap; }
+.free-res-item strong::after { content: " \2197"; font-size: 11px; font-weight: 600; color: var(--ink-3); }
+.free-res-desc { font-size: 11.5px; line-height: 1.55; color: var(--ink-3); }
+.free-res-note { margin-top: 9px; font-size: 11px; color: var(--ink-3); }
+@media (max-width: 860px) {
+  .free-res-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .free-res-item strong { font-size: 13px; }
+  .free-res { padding: 18px; }
+}
+
 .site-foot { max-width: 1080px; margin: 0 auto; padding: 10px 20px 30px; color: var(--ink-3); font-size: 12.5px; }
 .site-foot nav { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 8px; }
 .site-foot a { color: var(--ink-2); text-decoration: none; font-weight: 600; }
